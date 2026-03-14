@@ -3,6 +3,9 @@
 /.project
 /.cproject
 
+# Claude Code
+/.claude/
+
 # cmake
 /build/
 /build_gen/

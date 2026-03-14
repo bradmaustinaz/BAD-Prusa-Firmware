@@ -1638,6 +1638,8 @@ static void lcd_support_menu()
 
   MENU_ITEM_BACK_P(_T(MSG_MAIN));
 
+  MENU_ITEM_BACK_P(PSTR("BAD Innovations"));
+  MENU_ITEM_BACK_P(STR_SEPARATOR);
   MENU_ITEM_BACK_P(PSTR("Firmware:"));
   MENU_ITEM_BACK_P(PSTR(" " FW_VERSION_FULL));
   MENU_ITEM_BACK_P(PSTR(" Repo:" FW_REPOSITORY));
@@ -2102,6 +2104,12 @@ static void mFilamentItem_PVB()
     mFilamentItem(PVB_PREHEAT_HOTEND_TEMP, PVB_PREHEAT_HPB_TEMP);
 }
 
+static void mFilamentItem_NYLG()
+{
+    bFilamentPreheatState = false;
+    mFilamentItem(NYLG_PREHEAT_HOTEND_TEMP, NYLG_PREHEAT_HPB_TEMP);
+}
+
 void lcd_generic_preheat_menu()
 {
     MENU_BEGIN();
@@ -2130,6 +2138,7 @@ void lcd_generic_preheat_menu()
         MENU_ITEM_SUBMENU_P(bPreheatOnlyNozzle ? PSTR("HIPS -  " STRINGIFY(HIPS_PREHEAT_HOTEND_TEMP)): PSTR("HIPS -  " STRINGIFY(HIPS_PREHEAT_HOTEND_TEMP) "/" STRINGIFY(HIPS_PREHEAT_HPB_TEMP)), mFilamentItem_HIPS);
         MENU_ITEM_SUBMENU_P(bPreheatOnlyNozzle ? PSTR("PP   -  " STRINGIFY(PP_PREHEAT_HOTEND_TEMP))  : PSTR("PP   -  " STRINGIFY(PP_PREHEAT_HOTEND_TEMP)   "/" STRINGIFY(PP_PREHEAT_HPB_TEMP))  , mFilamentItem_PP);
         MENU_ITEM_SUBMENU_P(bPreheatOnlyNozzle ? PSTR("FLEX -  " STRINGIFY(FLEX_PREHEAT_HOTEND_TEMP)): PSTR("FLEX -  " STRINGIFY(FLEX_PREHEAT_HOTEND_TEMP) "/" STRINGIFY(FLEX_PREHEAT_HPB_TEMP)), mFilamentItem_FLEX);
+        MENU_ITEM_SUBMENU_P(bPreheatOnlyNozzle ? PSTR("NYLG -  " STRINGIFY(NYLG_PREHEAT_HOTEND_TEMP)): PSTR("NYLG -  " STRINGIFY(NYLG_PREHEAT_HOTEND_TEMP) "/" STRINGIFY(NYLG_PREHEAT_HPB_TEMP)), mFilamentItem_NYLG);
     }
     if (!eeprom_read_byte((uint8_t*)EEPROM_WIZARD_ACTIVE) && eFilamentAction == FilamentAction::Preheat) MENU_ITEM_FUNCTION_P(_T(MSG_COOLDOWN), lcd_cooldown);
     MENU_END();

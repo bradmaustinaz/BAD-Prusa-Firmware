@@ -17,7 +17,7 @@
 
 // Custom Mendel Name
 #ifndef CUSTOM_MENDEL_NAME
-    #define CUSTOM_MENDEL_NAME "Prusa i3"
+    #define CUSTOM_MENDEL_NAME "BAD i3"
 #endif
 
 #define MAX_CUSTOM_MENDEL_NAME_LENGTH 17
